@@ -11,6 +11,8 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.example.springbootcrudweb.springbootcrud.validation.OnCreate;
@@ -40,6 +42,11 @@ public class User implements UserDetails {
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
+    @Min(value = 0, groups = {OnCreate.class, OnUpdate.class}, message = "Age must be 0 or greater")
+    @Max(value = 120, groups = {OnCreate.class, OnUpdate.class}, message = "Age must be 120 or less")
+    @Column(name = "age", nullable = false)
+    private byte age;
+
     @NotBlank(groups = {OnCreate.class, OnUpdate.class}, message = "Email field is required")
     @Email(groups = {OnCreate.class, OnUpdate.class}, message = "Enter a valid email address")
     @Size(groups = {OnCreate.class, OnUpdate.class}, max = 100, message = "The email must not exceed 100 characters")
@@ -61,9 +68,10 @@ public class User implements UserDetails {
 
     public User() {}
 
-    public User(String name, String lastName, String email, String password) {
+    public User(String name, String lastName, byte age, String email, String password) {
         this.name = name;
         this.lastName = lastName;
+        this.age = age;
         this.email = email;
         this.password = password;
     }
@@ -76,6 +84,9 @@ public class User implements UserDetails {
 
     public String getLastName() { return lastName; }
     public void setLastName(String lastName) { this.lastName = lastName; }
+
+    public byte getAge() { return age; }
+    public void setAge(byte age) { this.age = age; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

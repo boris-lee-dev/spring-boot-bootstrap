@@ -32,6 +32,7 @@ public class UserController {
     @GetMapping
     public String printUsers(Model model) {
         model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("allRoles", roleRepository.findAll());
         return "users";
     }
 

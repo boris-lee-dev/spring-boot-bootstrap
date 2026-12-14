@@ -1,69 +1,39 @@
-# Spring Boot CRUD Application with Spring Security
+# Spring Boot CRUD + Spring Security + Bootstrap
 
-A user management CRUD web application built with Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, Jakarta Bean Validation, and MySQL.
+A web application for managing users and roles with authentication and authorization via Spring Security and a responsive user interface built with Bootstrap 5 and Thymeleaf.
 
-## Tech Stack
+## Technologies Used
 
-- **Java** (project target compatibility: Java 17)
-- **Spring Boot** (embedded Tomcat, auto-configuration, Spring Web)
-- **Spring Security** (authentication, role-based authorization, BCrypt password encoding, CSRF protection)
-- **Spring Data JPA / Hibernate** (`JpaRepository` data access layer, `ddl-auto=update`, SQL logging enabled)
-- **Thymeleaf** (server-side HTML templates and forms, hidden HTTP method filter enabled for `PATCH`/`DELETE`)
-- **Jakarta Validation** (`@NotBlank`, `@Size`, `@Email`)
-- **MySQL** (relational database)
-- **Maven** (build and dependency management)
+- Java 17
+- Spring Boot (Spring Web MVC, Spring Data JPA, Spring Security, Spring Validation)
+- Thymeleaf
+- Bootstrap 5 (CSS & JS Bundle via CDN)
+- MySQL (`mysql-connector-j`)
+- Maven
 
-## Security & Roles
+## Features
 
-- Authentication is performed by **email** and password encrypted with **BCrypt**.
-- `ROLE_ADMIN` redirects to `/admin` after login and has access to user management (`/admin/**`) as well as `/user`.
-- `ROLE_USER` redirects to `/user` after login and receives `403 Forbidden` when attempting to access `/admin/**`.
-- Logout is handled via `POST /logout` (with CSRF token) and redirects to `/login?logout`.
+- Sign in (`/login`) and sign out (`/logout`) with role-based access control (`ROLE_ADMIN`, `ROLE_USER`).
+- User profile page (`/user`) displaying account details and assigned roles.
+- Admin panel (`/admin`, `/admin/new`):
+  - view all users;
+  - create a new user with validation (`OnCreate`) and role assignment;
+  - edit an existing user in a modal dialog (`OnUpdate`) with optional password update;
+  - delete a user via a confirmation modal dialog.
 
-## Features & Endpoints
+## UI & Bootstrap 5 Implementation
 
-- `GET /login` — custom login page
-- `POST /logout` — log out of the current session
-- `GET /user` — authenticated user profile page (`ROLE_USER`, `ROLE_ADMIN`)
-- `GET /admin` — view all users (`ROLE_ADMIN`)
-- `GET /admin/new` — display the create user form (`ROLE_ADMIN`)
-- `POST /admin` — create a new user with field validation (`ROLE_ADMIN`)
-- `GET /admin/{id}/edit` — display the edit user form (`ROLE_ADMIN`)
-- `PATCH /admin/{id}` — update an existing user (`ROLE_ADMIN`)
-- `DELETE /admin/{id}` — delete a user (`ROLE_ADMIN`)
+- **Responsive Layout & Grid:** Built with Bootstrap's fluid grid system (`container-fluid`, `row`, `col-md-2` sidebar navigation, `col-md-10` main content area) and top dark navigation bar (`navbar-dark bg-dark`).
+- **Navigation & Tabs:** Role-based vertical pill navigation (`nav-pills`) in the sidebar and tabbed navigation (`nav-tabs`) in the admin panel to switch between **All Users** and **New User**.
+- **Tables & Cards:** User lists and profile information are structured inside `card` components with `table-striped` and `table-hover` styling.
+- **Forms & Validation:** Styled form controls (`form-control`, `form-select`, `form-check`) with server-side validation error feedback and a centered sign-in card on `/login`.
+- **Interactive Modals:** Dynamic Bootstrap 5 modals (`modal fade`) powered by Bootstrap JS Bundle for inline user editing and deletion confirmation without leaving the main admin table.
 
-## Setup and Running
+## How to Run
 
-1. Install and start MySQL, then create the database configured in `application.properties` (`crud_app_db`):
+1. Make sure **MySQL Server** is installed and running, and create the target database (for example, `crud_app_db`).
+2. Configure database connection settings in `src/main/resources/application.properties` (URL, username, password, `spring.jpa.hibernate.ddl-auto`).
+3. Run `SpringBootCrudApplication` from IntelliJ IDEA or execute in the terminal from the repository root:
 
-```sql
-CREATE DATABASE IF NOT EXISTS crud_app_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-2. Ensure roles exist in the database (`ROLE_ADMIN` and `ROLE_USER`) so user creation and role checks work properly.
-
-3. Set the `SPRING_DATASOURCE_PASSWORD` environment variable (`spring.datasource.url` is already set to `jdbc:mysql://localhost:3306/crud_app_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true` and `spring.datasource.username` to `root` in `application.properties`):
-
-PowerShell:
-
-```powershell
-$env:SPRING_DATASOURCE_PASSWORD="your_mysql_password"
-```
-
-Linux / macOS:
-
-```bash
-export SPRING_DATASOURCE_PASSWORD="your_mysql_password"
-```
-
-4. Run the application from the project root directory:
-
-```bash
-mvn spring-boot:run
-```
-
-5. Open the application in your browser:
-
-```text
-http://localhost:8080/login
-```
+   ```bash
+   ./mvnw spring-boot:run

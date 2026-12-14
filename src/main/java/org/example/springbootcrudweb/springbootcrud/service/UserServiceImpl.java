@@ -1,6 +1,5 @@
 package org.example.springbootcrudweb.springbootcrud.service;
 
-import org.example.springbootcrudweb.springbootcrud.model.Role;
 import org.example.springbootcrudweb.springbootcrud.model.User;
 import org.example.springbootcrudweb.springbootcrud.repository.RoleRepository;
 import org.example.springbootcrudweb.springbootcrud.repository.UserRepository;
@@ -55,6 +54,7 @@ public class UserServiceImpl implements UserService {
         User existingUser = getUserById(id);
         existingUser.setName(updatedUser.getName());
         existingUser.setLastName(updatedUser.getLastName());
+        existingUser.setAge(updatedUser.getAge());
         existingUser.setEmail(updatedUser.getEmail());
 
         if (updatedUser.getPassword() != null && !updatedUser.getPassword().isBlank()) {
